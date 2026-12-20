@@ -1,0 +1,345 @@
+{
+  "info": {
+    "name": "TP Spring Data REST - Banque",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Racine API (liste des ressources)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Liste des comptes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Compte par id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Projection solde",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/1?projection=solde",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "projection",
+              "value": "solde"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Projection mobile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/1?projection=mobile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "projection",
+              "value": "mobile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pagination (page 0, taille 2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes?page=0&size=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tri par solde décroissant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes?page=0&size=2&sort=solde,desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            },
+            {
+              "key": "sort",
+              "value": "solde,desc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recherche par type EPARGNE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/search/byType?t=EPARGNE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "search",
+            "byType"
+          ],
+          "query": [
+            {
+              "key": "t",
+              "value": "EPARGNE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recherche par type COURANT",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/search/byType?t=COURANT",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "search",
+            "byType"
+          ],
+          "query": [
+            {
+              "key": "t",
+              "value": "COURANT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Liste des clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "clients"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Comptes du client 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/1/comptes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "clients",
+            "1",
+            "comptes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Client du compte 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/1/client",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "1",
+            "client"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Client du compte 1 (projection clientDetails)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/1/client?projection=clientDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "1",
+            "client"
+          ],
+          "query": [
+            {
+              "key": "projection",
+              "value": "clientDetails"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Créer un compte (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 1500,\n  \"dateCreation\": \"2026-12-20\",\n  \"type\": \"COURANT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Supprimer le compte 3 (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/comptes/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "comptes",
+            "3"
+          ]
+        }
+      }
+    }
+  ]
+}

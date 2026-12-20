@@ -1,4 +1,4 @@
-# ms-banque (Spring Data REST) - JDK 21
+# TP 11 : Spring Data REST
 
 ## Affichage du http://localhost:8082/api
 <img width="841" height="553" alt="image" src="https://github.com/user-attachments/assets/f501c142-4a1f-4f75-ad28-dba304cb9180" />
